@@ -1,0 +1,180 @@
+<div class="eqLogic eqLogic-widget allowResize #custom_layout# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width: #width#;height: #height#;#style#">
+  <center class="widget-name">
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#">
+      <i class="fas fa-sync"></i>
+    </span>
+    <span class="cmd infoRte pull-right cursor">
+      <a target="_blank" href="https://www.services-rte.com/fr/visualisez-les-donnees-publiees-par-rte/calendrier-des-offres-de-fourniture-de-type-tempo.html" title="Plus d'info sur le site RTE"><i class='fas fa-info-circle' style="margin-top: 3px;"></i></a>
+    </span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
+  </center>
+  <div class="cmds #isVerticalAlign#">
+    <div class="rteTempoFrise">
+      <!-- Période en cours -->
+      <div class="rteTempoFrise-haut">
+        <span class="rteTempoFrise-pastille" title="En ce moment #now#. #nowHelp#" style="background-color:#nowBackgroundColor#;color:#nowColor#"><i class="fas fa-bolt"></i> <span class="rteTempoFrise-now">#now#</span></span>
+        <span class="rteTempoFrise-prix">#nowPrice#</span>
+        <span class="rteTempoFrise-suivant"></span>
+      </div>
+      <!-- Aujourd'hui : de 0h à 6h, heures creuses de la veille -->
+      <div class="rteTempoFrise-titre" title="Aujourd'hui. #titleToday#">Aujourd'hui · #todayDate#</div>
+      <div class="rteTempoFrise-cadre">
+        <div class="rteTempoFrise-barre">
+          <span class="rteTempoFrise-segment" title="#txtYesterdayHC#" style="flex-grow:6;#colorYesterdayHC#;#txtColorYesterdayHC#">#priceYesterdayHC#</span>
+          <span class="rteTempoFrise-segment" title="#txtTodayHP#" style="flex-grow:16;#colorTodayHP#;#txtColorTodayHP#">#priceTodayHP#</span>
+          <span class="rteTempoFrise-segment" title="#txtTodayHC#" style="flex-grow:2;background-color:#colorTodayHC#;color:#txtColorTodayHC#"></span>
+        </div>
+        <span class="rteTempoFrise-curseur"></span>
+      </div>
+      <div class="rteTempoFrise-reperes"><span style="left:25%">6h</span><span style="left:91.67%">22h</span></div>
+      <!-- Demain : de 0h à 6h, heures creuses d'aujourd'hui -->
+      <div class="rteTempoFrise-titre" title="Demain. #titleTomorrow#">Demain · #tomorrowDate#</div>
+      <div class="rteTempoFrise-cadre">
+        <div class="rteTempoFrise-barre">
+          <span class="rteTempoFrise-segment" title="#txtTodayHC#" style="flex-grow:6;background-color:#colorTodayHC#;color:#txtColorTodayHC#">#priceTodayHC#</span>
+          <span class="rteTempoFrise-segment rteTempoFrise-demain" title="#txtTomorrowHP#" data-undef="#backgroundUndef#" style="flex-grow:16;background-color:#colorTomorrow#;color:#txtColorTomorrow#;#backgroundUndef#">#priceTomorrowHP#</span>
+          <span class="rteTempoFrise-segment rteTempoFrise-demain" title="#txtTomorrowHC#" data-undef="#backgroundUndef#" style="flex-grow:2;background-color:#colorTomorrowHC#;color:#txtColorTomorrow#;#backgroundUndef#"></span>
+        </div>
+      </div>
+      <div class="rteTempoFrise-reperes"><span style="left:25%">6h</span><span style="left:91.67%">22h</span></div>
+      <!-- Jours restants -->
+      <div class="rteTempoFrise-restants" title="Du 1er septembre #startSeason# au 31 août #endSeason#.<br/>#dataActuTempo#">
+        <div class="rteTempoFrise-jours rteTempoFrise-bleu">
+          <div class="rteTempoFrise-nom"><i class="fas fa-calendar-day"></i> Bleus restants</div>
+          <div><span class="rteTempoFrise-valeur">#blue-remainingDays#</span> <span class="rteTempoFrise-unite">/ #blue-totalDays#</span></div>
+          <div class="rteTempoFrise-jauge"><span data-restants="#blue-remainingDays#" data-total="#blue-totalDays#"></span></div>
+        </div>
+        <div class="rteTempoFrise-jours rteTempoFrise-blanc">
+          <div class="rteTempoFrise-nom"><i class="fas fa-calendar-day"></i> Blancs restants</div>
+          <div><span class="rteTempoFrise-valeur">#white-remainingDays#</span> <span class="rteTempoFrise-unite">/ #white-totalDays#</span></div>
+          <div class="rteTempoFrise-jauge"><span data-restants="#white-remainingDays#" data-total="#white-totalDays#"></span></div>
+        </div>
+        <div class="rteTempoFrise-jours rteTempoFrise-rouge">
+          <div class="rteTempoFrise-nom"><i class="fas fa-calendar-day"></i> Rouges restants</div>
+          <div><span class="rteTempoFrise-valeur">#red-remainingDays#</span> <span class="rteTempoFrise-unite">/ #red-totalDays#</span></div>
+          <div class="rteTempoFrise-jauge"><span data-restants="#red-remainingDays#" data-total="#red-totalDays#"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tuile = document.querySelector('.eqLogic[data-eqLogic_uid="#uid#"]')
+      var frise = tuile && tuile.querySelector('.rteTempoFrise')
+      // Quand Jeedom ajoute une tuile dans un objet, il relance les scripts des tuiles déjà présentes
+      if (!frise || frise.dataset.pret) return
+      frise.dataset.pret = 1
+
+      var refresh = tuile.querySelector('.refresh')
+      if ('#refresh_id#' != '') {
+        refresh.addEventListener('click', function () {
+          jeedom.cmd.execute({id: '#refresh_id#'})
+        })
+      } else {
+        refresh.remove()
+      }
+
+      function creer(classe, texte) {
+        var e = document.createElement('span')
+        e.className = classe
+        e.textContent = texte
+        return e
+      }
+
+      // "0.1654€" ou "0.1654€/kWh" -> "16.54". '' si le prix est vide, null si le texte n'est pas un prix.
+      // Un prix saisi en centimes (16.54) n'est pas converti.
+      function centimes(texte) {
+        var m = texte.trim().match(/^(\d*(?:[.,]\d+)?)\s*(?:€(?:\/kWh)?)?$/)
+        if (!m) return null
+        if (m[1] === '') return ''
+        var v = parseFloat(m[1].replace(',', '.'))
+        return (v < 2 ? v * 100 : v).toFixed(2)
+      }
+
+      // "TEMPO BLEU HP" -> "BLEU · Heures pleines". Les autres textes restent tels quels.
+      var now = frise.querySelector('.rteTempoFrise-now')
+      now.textContent = now.textContent.replace(/^TEMPO (\S+) (HP|HC)$/, function (t, couleur, periode) {
+        return couleur + ' · Heures ' + (periode === 'HP' ? 'pleines' : 'creuses')
+      })
+
+      // Prix en cours. Les messages (prix expirés ou non définis) restent tels quels.
+      var prix = frise.querySelector('.rteTempoFrise-prix')
+      var c = centimes(prix.textContent)
+      if (c !== null) {
+        prix.textContent = ''
+        if (c !== '') prix.append(creer('rteTempoFrise-valeur', c), ' ', creer('rteTempoFrise-unite', 'c€/kWh'))
+      }
+
+      frise.querySelectorAll('.rteTempoFrise-segment').forEach(function (s) {
+        var c = centimes(s.textContent)
+        if (c !== null) s.textContent = c === '' ? '' : c + ' c€'
+      })
+
+      // Couleur de demain pas encore connue : pastilles des couleurs du dégradé, sauf le gris "non défini"
+      frise.querySelectorAll('.rteTempoFrise-demain').forEach(function (s, i) {
+        if (s.dataset.undef === '') return
+        s.classList.add('rteTempoFrise-inconnu')
+        s.title = 'Couleur pas encore connue'
+        if (i > 0) return
+        s.textContent = 'Pas encore connue'
+        ;(s.dataset.undef.match(/#[0-9a-f]{3,6}/gi) || []).forEach(function (couleur) {
+          if (couleur.toLowerCase() === '#colorUNDEFINED#'.toLowerCase()) return
+          var rond = creer('rteTempoFrise-rond', '')
+          rond.style.backgroundColor = couleur
+          s.append(rond)
+        })
+      })
+
+      frise.querySelectorAll('.rteTempoFrise-jauge > span').forEach(function (j) {
+        var part = parseFloat(j.dataset.restants) / parseFloat(j.dataset.total)
+        j.style.width = (part > 0 ? Math.min(1, part) * 100 : 0) + '%'
+      })
+
+      // Curseur et prochain changement de période (6h ou 22h)
+      function actualiser() {
+        var d = new Date(), h = d.getHours()
+        frise.querySelector('.rteTempoFrise-curseur').style.left = (h * 60 + d.getMinutes()) / 14.4 + '%'
+        var suivant = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (h >= 22 ? 1 : 0), h >= 6 && h < 22 ? 22 : 6)
+        var min = Math.ceil((suivant - d) / 60000)
+        frise.querySelector('.rteTempoFrise-suivant').textContent = 'Change à ' + suivant.getHours() + 'h ('
+          + (min >= 60 ? Math.floor(min / 60) + 'h' + String(min % 60).padStart(2, '0') : min + ' min') + ')'
+      }
+      actualiser()
+      // Au rafraîchissement, Jeedom garde la tuile et remplace son contenu : c'est donc la frise qu'il faut surveiller
+      var minuteur = setInterval(function () {
+        if (frise.isConnected) actualiser()
+        else clearInterval(minuteur)
+      }, 60000)
+    })()
+  </script>
+  <style>
+    div.eqLogic-widget.editingMode .cmd.infoRte { display: none; }
+    .rteTempoFrise { width: 100%; padding: 10px 10px 0; box-sizing: border-box; color: var(--txt-color); }
+    .rteTempoFrise-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 8px; }
+    .rteTempoFrise-pastille { padding: 0 10px; line-height: 28px; border-radius: 14px; border: 1px solid rgba(128,128,128,.5); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .rteTempoFrise-prix { font-size: 12px; }
+    .rteTempoFrise-valeur { font-size: 18px; font-weight: 600; }
+    .rteTempoFrise-unite { font-size: 11px; opacity: .7; }
+    .rteTempoFrise-suivant { font-size: 11px; opacity: .7; white-space: nowrap; }
+    .rteTempoFrise-titre { font-size: 11px; line-height: 16px; opacity: .8; text-align: left; }
+    .rteTempoFrise-cadre { position: relative; }
+    .rteTempoFrise-barre { display: flex; height: 18px; border-radius: 10px; border: 1px solid rgba(128,128,128,.5); overflow: hidden; }
+    .rteTempoFrise-segment { flex: 0 0 0; min-width: 0; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; white-space: nowrap; overflow: hidden; }
+    .rteTempoFrise-inconnu { background: repeating-linear-gradient(135deg, rgb(85,85,85) 0 8px, rgb(98,98,98) 8px 16px) !important; font-weight: 400; }
+    .rteTempoFrise-inconnu:not(:last-child) { position: relative; z-index: 1; overflow: visible; }
+    .rteTempoFrise-rond { display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); vertical-align: middle; }
+    .rteTempoFrise-curseur { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; border-radius: 2px; background: rgb(255,255,255); box-shadow: 0 0 3px rgb(0,0,0); }
+    .rteTempoFrise-reperes { position: relative; height: 15px; font-size: 10px; line-height: 14px; opacity: .65; }
+    .rteTempoFrise-reperes > span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .rteTempoFrise-restants { display: flex; justify-content: space-around; gap: 8px; margin-top: 8px; }
+    .rteTempoFrise-jours { flex: 0 1 125px; min-width: 0; line-height: 24px; text-align: center; white-space: nowrap; }
+    .rteTempoFrise-nom { font-size: 11px; line-height: 16px; opacity: .8; overflow: hidden; text-overflow: ellipsis; }
+    .rteTempoFrise-nom > i { font-size: 11px; color: var(--rteTempoFrise-couleur); text-shadow: 0 0 2px rgb(100,100,100); }
+    .rteTempoFrise-jauge { height: 5px; margin: 3px 0 4px; border-radius: 4px; border: 1px solid rgba(128,128,128,.5); background: rgba(128,128,128,.45); overflow: hidden; }
+    .rteTempoFrise-jauge > span { display: block; width: 0; height: 100%; background: var(--rteTempoFrise-couleur); }
+    .rteTempoFrise-bleu { --rteTempoFrise-couleur: rgb(74,144,217); }
+    .rteTempoFrise-blanc { --rteTempoFrise-couleur: rgb(235,235,235); }
+    .rteTempoFrise-rouge { --rteTempoFrise-couleur: rgb(220,80,70); }
+  </style>
+</div>
